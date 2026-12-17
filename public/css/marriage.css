@@ -1,0 +1,132 @@
+.marriage {
+    --pink: #ff9eb6;
+    --line: #49454f;
+    --subtle: #c0bac8;
+    max-width: 1080px;
+    margin: auto;
+    padding: 1.5rem 1.25rem 4rem;
+    color: #fff8fa;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    user-select: text;
+}
+
+.marriage :is(h1, h2, h3, p) { margin: 0; }
+.marriage h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.04em; }
+.marriage h2 { font-size: 1.3rem; }
+.marriage h3 { font-size: 1.16rem; }
+.marriage :is(p, small, .meta) { color: var(--subtle); }
+.marriage :is(.fine-print, .meta strong, .signed strong, .match span) { color: var(--pink); }
+
+.marriage .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.intro svg { flex: none; }
+.marriage .browse { display: none; }
+.intro .fine-print { margin-top: .25rem; font-size: .9rem; }
+.marriage .notice { margin-bottom: 1rem; color: var(--pink); }
+.marriage .board {
+    display: grid;
+    grid-template-columns: minmax(290px, 1fr) minmax(0, 1.65fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+.marriage .card, .marriage .empty {
+    padding: 1.4rem;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #29282f;
+    scroll-margin-top: 12rem;
+}
+.marriage .compose {
+    background: linear-gradient(140deg, #392c37, #29282f 80%);
+    border-color: #644452;
+}
+.marriage .listings { display: grid; gap: 1rem; scroll-margin-top: 12rem; }
+.marriage .count {
+    display: inline-block;
+    background: #40323e;
+    color: var(--pink);
+    font-size: .9rem;
+    border-radius: 2rem;
+    padding: .1rem .6rem;
+    vertical-align: middle;
+}
+.marriage .empty {
+    border-style: dashed;
+    background: #25242b;
+    text-align: center;
+    padding: 4rem 1rem;
+}
+.marriage .empty h3 { margin: .8rem 0 .3rem; }
+.marriage .meta, .marriage .signed {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+.marriage .meta { font-size: .9rem; margin-bottom: .45rem; }
+.marriage .terms { white-space: pre-wrap; margin-top: .35rem; }
+.marriage .actions { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.marriage summary { cursor: pointer; margin-top: .6rem; }
+.marriage article:target { border-color: var(--pink); }
+
+.marriage :is(label, legend) { font-size: .92rem; font-weight: 600; }
+.marriage .compose label { display: block; margin-top: 1rem; }
+.marriage :is(input:not([type=radio]), textarea) {
+    display: block;
+    width: 100%;
+    background: #1f1e24;
+    color: inherit;
+    border: 1px solid #5b5360;
+    border-radius: 9px;
+    padding: .7rem .8rem;
+    margin-top: .4rem;
+    resize: vertical;
+    font: inherit;
+}
+.marriage ::placeholder { color: #a6a0ad; }
+.marriage small { display: block; margin-top: .6rem; }
+.marriage fieldset { border: none; padding: 0; margin: 0; min-width: 0; }
+.marriage .candidate {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    padding: .65rem;
+    margin-top: .5rem;
+    border-radius: 8px;
+    background: #1f1e24;
+    accent-color: var(--pink);
+    font-weight: 400;
+    cursor: pointer;
+}
+.marriage .candidate:has(:checked) { outline: 1px solid var(--pink); }
+.marriage button {
+    cursor: pointer;
+    margin-top: 1rem;
+    padding: .65rem 1.3rem;
+    border: 0;
+    border-radius: 2rem;
+    font: inherit;
+    font-weight: 650;
+    background: var(--pink);
+    color: #321520;
+}
+.marriage .secondary { background: #45424d; color: inherit; margin: 0; }
+.marriage button:hover { filter: brightness(1.1); }
+.marriage :focus-visible { outline: 2px solid #ffcf83; outline-offset: 3px; }
+.compose button { width: 100%; }
+.compose small { text-align: center; }
+
+@media (max-width: 740px) {
+    .marriage { padding: .5rem 1rem 3rem; }
+    .marriage .intro { flex-direction: column; text-align: center; gap: .4rem; }
+    .marriage .browse { display: inline-block; color: inherit; margin-top: .8rem; }
+    .marriage .board { grid-template-columns: minmax(0, 1fr); }
+    .marriage .card { padding: 1rem; }
+}

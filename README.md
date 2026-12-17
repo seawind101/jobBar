@@ -91,6 +91,7 @@ Notes:
 ## What the app does (high level)
 
 - Hosts companies, job postings (issues) and full-time positions.
+- The Marriage button opens a just-for-fun board at `/marriage`. Signed-in users can post terms, sign up with an optional pitch, or withdraw before selection. Only the poster can view the candidate list and pick one partner. That closes the contract and shows the match to everyone signed in. The server creates these separate tables on startup from `database/marriage.sql`.
 - Users can apply to jobs (issues) and positions via an application form that accepts file uploads.
 - Company owners can manage job applicants, accept and fire employees. When accepting an applicant they are added to `company_employees`.
 - The app enforces that a user can be an employee of only one company at a time. Employed users are blocked from applying to positions, but may still apply to jobs (issues).

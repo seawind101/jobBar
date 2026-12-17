@@ -34,8 +34,8 @@
                 </div>
             </div>
             <div class="intC">
-                <% if (typeof company !== 'undefined' && company.name) { %>
-                    <div class="buttonsCont">
+                <div class="buttonsCont">
+                    <% if (typeof company !== 'undefined' && company.name) { %>
                         <button class="redir" data-path="/home" onclick="location.href='/home/<%= encodeURIComponent(company.name) %>'">
                             <img src="/icons/home.png" alt="Home" width="18" height="18">
                             <div>Home</div>
@@ -48,37 +48,39 @@
                             <img src="/icons/banner/issue.png" alt="Contracts" width="20" height="20">
                             <div>Contracts</div>
                         </button>
-                    <% if (typeof canManage !== 'undefined' && canManage) { %>
-                        <button class="redir" data-path="/edit" onclick="location.href='/edit/company/<%= company.id %>'">
-                            <img src="/icons/banner/create.png" alt="Edit" width="18" height="18">
-                            <div>Edit</div>
+                        <% if (typeof canManage !== 'undefined' && canManage) { %>
+                            <button class="redir" data-path="/edit" onclick="location.href='/edit/company/<%= company.id %>'">
+                                <img src="/icons/banner/create.png" alt="Edit" width="18" height="18">
+                                <div>Edit</div>
+                            </button>
+                        <% } %>
+                    <% } else { %>
+                        <button class="redir" data-path="/companies" onclick="location.href='/companies'">
+                            <img src="/icons/banner/company.png" alt="Companies" width="18" height="18">
+                            <div>Companies</div>
                         </button>
+                        <button class="redir" data-path="/allJobs" onclick="location.href='/allJobs'">
+                            <img src="/icons/banner/issue.png" alt="All Issues" width="20" height="20">
+                            <div>Contracts</div>
+                        </button>
+                        <% if (isManager) { %>
+                            <button class="redir" data-path="/post" onclick="location.href='/post'">
+                                <img src="/icons/banner/create.png" alt="Create a Company" width="18" height="18">
+                                <div>Create Company</div>
+                            </button>
+                        <% } %>
+                        <% if (isAdmin) { %>
+                            <button class="redir" data-path="/admin" onclick="location.href='/admin'">
+                                <img src="/icons/banner/smith.png" alt="Smith Panel" width="18" height="18">
+                                <div>Smith Panel</div>
+                            </button>
+                        <% } %>
                     <% } %>
-                </div>
-                <% } else { %>
-                <div class="buttonsCont">
-                    <button class="redir" data-path="/companies" onclick="location.href='/companies'">
-                        <img src="/icons/banner/company.png" alt="Companies" width="18" height="18">
-                        <div>Companies</div>
+                    <button class="redir" data-path="/marriage" onclick="location.href='/marriage'">
+                        <span class="marriage-heart" aria-hidden="true">♥</span>
+                        <div>Marriage</div>
                     </button>
-                    <button class="redir" data-path="/allJobs" onclick="location.href='/allJobs'">
-                        <img src="/icons/banner/issue.png" alt="All Issues" width="20" height="20">
-                        <div>Contracts</div>
-                    </button>
-                    <% if (isManager) { %>
-                        <button class="redir" data-path="/post" onclick="location.href='/post'">
-                            <img src="/icons/banner/create.png" alt="Create a Company" width="18" height="18">
-                            <div>Create Company</div>
-                        </button>
-                    <% } %>
-                    <% if (isAdmin) { %>
-                        <button class="redir" data-path="/admin" onclick="location.href='/admin'">
-                            <img src="/icons/banner/smith.png" alt="Smith Panel" width="18" height="18">
-                            <div>Smith Panel</div>
-                        </button>
-                    <% } %>
                 </div>
-                <% } %>
             </div>
         </div>
     </div>

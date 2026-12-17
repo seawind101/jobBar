@@ -20,7 +20,7 @@
   "description": "Yippy!",
   "main": "app.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test",
     "init-database": "node scripts/initDatabase.js",
     "migrate:manager-status": "node scripts/migrateManagerStatus.js",
     "migrate:user-email": "node scripts/migrateUserEmail.js"

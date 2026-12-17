@@ -115,6 +115,7 @@ const ePostRouter = require('./routes/ePost');
 const positionRouter = require('./routes/position');
 const filesRouter = require('./routes/files');
 const allJobsRouter = require('./routes/allJobs');
+const marriageRouter = require('./routes/marriage');
 const editRouter = require('./routes/edit');
 const eformRouter = require('./routes/Eform');
 const profileRouter = require('./routes/profile');
@@ -137,6 +138,7 @@ app.use('/', companiesRouter);
 app.use('/', postRouter);
 app.use('/', jobPostsRouter);
 app.use('/', allJobsRouter);
+app.use('/marriage', marriageRouter);
 app.use('/', jobRouter);
 app.use('/', payRouter);
 app.use('/', jobManagerRouter);
@@ -144,8 +146,12 @@ app.use('/', positionManagerRouter);
 app.use('/', adminRouter);
 
 
-app.listen(port, () => {
-    console.log(`Server is running on http://localhost:${port}`);
+// Existing installations skip init-database, so add the marriage tables on startup.
+db.exec(fs.readFileSync(path.join(__dirname, 'database/marriage.sql'), 'utf8'), (err) => {
+    if (err) throw err;
+    app.listen(port, () => {
+        console.log(`Server is running on http://localhost:${port}`);
+    });
 });
 
 module.exports = app;
